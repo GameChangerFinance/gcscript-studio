@@ -22,8 +22,8 @@ Review [architecture](docs/architecture.md) before moving module boundaries. App
 
 ## Release preparation
 
-Update `package.json` and the [changelog](CHANGELOG.md) together. The next release
-is `0.2.0`; replace its Unreleased marker with the publication date when releasing.
+Update `package.json` and the [changelog](CHANGELOG.md) together. List pending changes
+under an Unreleased heading; replace it with the version and publication date when releasing.
 Run the release checks in [verification](docs/verification.md), including a
 production preview under the deployment subpath.
 

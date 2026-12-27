@@ -1,6 +1,13 @@
 # Upstream parents pin versions with published security advisories.
 # This replaces installed dependencies; GC's prebundled browser runtime is upstream-owned.
 overrides:
-  monaco-editor>dompurify: 3.4.17
+  monaco-editor>dompurify: 3.5.2
   '@gamechanger-finance/gc>fast-uri': 3.1.9
   ajv>fast-uri: 3.1.9
+  cross-spawn@7: 7.1.2
+  parse5@8: 8.1.1
+  semver@6: 6.3.2
+  ws@8: 8.23.4
+  css-select>css-what: 8.1.0
+  css-select>domutils: 4.1.2
+  svgo>css-what: 8.1.0

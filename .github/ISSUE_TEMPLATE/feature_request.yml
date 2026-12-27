@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to Studio
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Need
+      description: What are you trying to do, and what makes it difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Studio do? Mention any alternative you considered.

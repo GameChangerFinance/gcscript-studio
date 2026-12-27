@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Studio does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include wallet seeds, private keys, personal wallet exports or access tokens.
+        Report vulnerabilities privately, as described in SECURITY.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happens, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal GCScript or an edit link if it helps. Links contain the whole project.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Code
+        - Nodes
+        - Blocks
+        - Split
+        - Import or export
+        - Build, Validate or Run
+        - Embedded editor
+        - Other
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Studio version or commit, hosted or local, browser and operating system
+      placeholder: 0.2.0, hosted, Chrome 143, macOS
+    validations:
+      required: true

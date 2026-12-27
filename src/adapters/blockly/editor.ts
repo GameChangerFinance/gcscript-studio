@@ -180,7 +180,12 @@ export function createBlockEditor(
   };
   workspace.addChangeListener(listener);
   reload(source);
-  let initialFit = true;
+  // Refit on resize until the user takes control of the viewport.
+  let autoFit = true;
+  const viewportEvents = ['pointerdown', 'wheel', 'keydown'] as const;
+  const stopAutoFit = (): void => {
+    autoFit = false;
+  };
   let fitFrame = 0;
   function fit(): void {
     void Blockly.renderManagement.finishQueuedRenders().then(() => {
@@ -191,18 +196,20 @@ export function createBlockEditor(
         Blockly.svgResize(workspace);
         workspace.zoomToFit();
         workspace.scrollCenter();
-        initialFit = false;
       });
     });
   }
   const observer = new ResizeObserver(() => {
     if (!disposed) {
       Blockly.svgResize(workspace);
-      if (initialFit) fit();
+      if (autoFit) fit();
     }
   });
   fit();
   observer.observe(host);
+  viewportEvents.forEach((name) =>
+    host.addEventListener(name, stopAutoFit, { capture: true, passive: true }),
+  );
   const showDoc = (event: PointerEvent) => {
     const target = event.target instanceof Element ? event.target.closest('[data-id]') : null,
       id = target?.getAttribute('data-id');
@@ -303,6 +310,7 @@ export function createBlockEditor(
       clearTimeout(timer);
       cancelAnimationFrame(fitFrame);
       observer.disconnect();
+      viewportEvents.forEach((name) => host.removeEventListener(name, stopAutoFit, true));
       host.removeEventListener('pointerover', showDoc);
       workspace.removeChangeListener(listener);
       workspace.dispose();

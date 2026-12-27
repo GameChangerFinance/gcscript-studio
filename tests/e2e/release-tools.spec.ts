@@ -114,6 +114,41 @@ test('embedded fullscreen toggles and new-tab link preserves the entire current 
   await page.screenshot({ path: '/tmp/studio-release-embedded.png' });
 });
 
+test('blocks stay fitted on resize until the user moves the workspace', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('./?embed=true&view=block');
+  const host = page.locator('.blocks-host');
+  await expect(host.locator('.blocklyBlockCanvas > g[data-id]').first()).toBeVisible();
+  const blockWidth = () =>
+    host
+      .locator('.blocklyBlockCanvas > g[data-id]')
+      .first()
+      .evaluate((block) => block.getBoundingClientRect().width);
+  const overflow = () =>
+    host.evaluate((element) => {
+      const block = element
+        .querySelector('.blocklyBlockCanvas > g[data-id]')!
+        .getBoundingClientRect();
+      const viewport = element.getBoundingClientRect();
+      return Math.max(viewport.top - block.top, block.bottom - viewport.bottom);
+    });
+  await expect.poll(overflow).toBeLessThanOrEqual(2);
+  await page.waitForTimeout(500);
+
+  await page.setViewportSize({ width: 1280, height: 420 });
+  await expect.poll(overflow).toBeLessThanOrEqual(2);
+
+  const box = (await host.boundingBox())!;
+  await page.mouse.move(box.x + box.width - 60, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  const chosen = await blockWidth();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(500);
+  expect(await blockWidth()).toBeCloseTo(chosen, 1);
+});
+
 test('network dropup shares Options state and outputs advertise complete dapp generation', async ({
   page,
 }) => {
